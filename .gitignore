@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.edgeone/
+model-build/
+*.zip
+SpineTwin.html
+public-product-preview.jpg
+*.log
+.DS_Store

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080a0e">
+  <meta name="description" content="Posturevo introduces SpineTwin, a three-point posture-sensing vest created by students at Beijing 101 High School.">
+  <title>Posturevo · SpineTwin</title>
+  <link rel="icon" type="image/svg+xml" href="/src/posturevo-mark.svg?inline">
+  <link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+  <div class="reading-progress" aria-hidden="true"><i></i></div>
+  <header><div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Posturevo home" data-copy-aria="home.aria"><img class="mark" src="/src/posturevo-mark.svg?inline" alt="">Posturevo</a>
+    <nav id="nav" aria-label="章节" data-copy-aria="nav.aria"><a href="#device" data-copy="nav.product">产品与创新</a><a href="#team" data-copy="nav.team">团队故事</a><a href="#brand" data-copy="nav.brand">品牌理念</a></nav>
+    <div class="header-actions">
+      <div class="language-switch" role="group" aria-label="Choose website language" data-copy-aria="language.aria"><button type="button" data-language="zh" aria-pressed="false">中</button><button type="button" data-language="en" aria-pressed="true">EN</button></div>
+    </div>
+    <button class="burger circle" aria-expanded="false" aria-controls="nav" aria-label="菜单" data-copy-aria="nav.menu"><i data-lucide="menu"></i></button>
+  </div></header>
+  <main id="top">
+    <section class="hero" aria-label="Posturevo 智能穿戴概念设计" data-copy-aria="hero.aria">
+      <canvas id="field" aria-hidden="true"></canvas>
+      <div class="wrap landing">
+        <div class="intro">
+          <p class="kicker"><i></i><span data-copy="hero.eyebrow">三点式姿态感知马甲</span></p>
+          <h1><img class="mark" src="/src/posturevo-mark.svg?inline" alt="">Posturevo</h1>
+          <h2 data-copy="hero.title">看见背后的变化。</h2>
+          <p data-copy="hero.body">从上背到腰部，三枚传感器同步记录姿态变化。持续偏离时，马甲轻振提醒。一天的变化，随时回看。</p>
+          <a class="primary" href="#device"><span data-copy="hero.cta">探索产品结构</span><i data-lucide="arrow-down"></i></a>
+        </div>
+        <div class="hero-view view"><div class="mount"></div>
+          <div class="turn"><button class="circle prev" aria-label="向左旋转" title="向左旋转" data-copy-aria="model.left"><i data-lucide="chevron-left"></i></button><button class="reset" aria-label="重置视角" title="重置视角" data-copy-aria="model.reset"><i data-lucide="rotate-3d"></i>360°</button><button class="circle next" aria-label="向右旋转" title="向右旋转" data-copy-aria="model.right"><i data-lucide="chevron-right"></i></button></div>
+        </div>
+        <div class="footnote"><a href="#device"><i data-lucide="arrow-down"></i><span data-copy="hero.scroll">向下探索</span></a><span>SPINETWIN &nbsp; / &nbsp; CONCEPT 01</span></div>
+      </div>
+    </section>
+    <section id="device" class="chapter">
+      <div class="sticky"><div class="wrap studio">
+        <div class="detail">
+          <p class="chapter-label"><span>01</span> <span data-copy="product.label">产品与创新</span></p>
+          <h2 data-copy="product.title">从一件马甲开始。</h2>
+          <div class="steps">
+            <article><button aria-expanded="true" aria-controls="cut"><span data-copy="product.fit">贴合身体的剪裁</span><i data-lucide="plus"></i></button><p id="cut" data-copy="product.fitBody">套上马甲，调好两侧腰带。三个传感器座沿背部中线排列，每次穿戴都不用重新找位置。</p></article>
+            <article><button aria-expanded="false" aria-controls="sense"><span data-copy="product.sensors">三个位置，同步感知</span><i data-lucide="plus"></i></button><p id="sense" hidden data-copy="product.sensorsBody">上背、中背和腰部各有一枚 MPU6500，记录加速度和角速度。对照三处的倾斜角度，就能看出前倾主要发生在上背，还是整个躯干一起向前。</p></article>
+            <article><button aria-expanded="false" aria-controls="feedback"><span data-copy="product.feedback">侧腰主控与振动反馈</span><i data-lucide="plus"></i></button><p id="feedback" hidden data-copy="product.feedbackBody">电池和 ESP32-S3 主控放在侧腰。弯腰拿本书，很快又坐回来，马甲会保持安静。只有姿态超出个人参考范围，并持续到设定时长，才会轻振提醒。</p></article>
+          </div>
+        </div>
+        <div class="view disassembly"><div class="mount"></div><div class="tools"><button class="circle reset" title="重置视角" aria-label="重置拆解视角" data-copy-aria="model.reset"><i data-lucide="rotate-ccw"></i></button><button class="toggle"><i data-lucide="layers"></i><span data-copy="product.explode">展开结构</span></button></div></div>
+      </div></div>
+    </section>
+    <section id="experience">
+      <div class="wrap product-tour">
+        <div class="product-heading reveal">
+          <p class="kicker"><i></i><span data-copy="use.kicker">产品如何融入日常</span></p>
+          <div><h2 data-copy="use.title">一件马甲，<br>服务两个阶段。</h2><p data-copy="use.intro">三点穿戴硬件感知躯干变化，配套小程序与网页负责连接、记录和可视化。根据使用阶段，切换提醒模式或静默记录模式。</p></div>
+        </div>
+        <div class="phase-switch" role="tablist" aria-label="产品使用阶段" data-copy-aria="use.aria">
+          <button class="phase-tab" id="phase-before-tab" role="tab" type="button" aria-selected="true" aria-controls="phase-panel" data-phase="before"><span class="phase-index">01</span><span><strong data-copy="use.before">发病前</strong><small data-copy="use.beforeSub">日常姿态管理</small></span><i data-lucide="arrow-up-right"></i></button>
+          <button class="phase-tab" id="phase-after-tab" role="tab" type="button" aria-selected="false" aria-controls="phase-panel" data-phase="after"><span class="phase-index">02</span><span><strong data-copy="use.after">发病后</strong><small data-copy="use.afterSub">两次复查之间</small></span><i data-lucide="arrow-up-right"></i></button>
+        </div>
+        <div class="product-layout">
+          <div class="phase-panel" id="phase-panel" role="tabpanel" tabindex="0">
+            <p class="phase-kicker"><i></i><span></span></p>
+            <h3 class="phase-title"></h3>
+            <p class="phase-summary"></p>
+            <div class="capability-switch" role="tablist" aria-label="发病后使用方式" data-copy-aria="use.capabilityAria" hidden>
+              <button id="capability-rehab-tab" type="button" role="tab" aria-controls="phase-panel" aria-selected="true" data-capability="rehab"></button>
+              <button id="capability-trend-tab" type="button" role="tab" aria-controls="phase-panel" aria-selected="false" data-capability="trend"></button>
+            </div>
+            <div class="feature-pair">
+              <article class="feature-line"><span class="feature-label" data-copy="use.wearable">穿戴端</span><p class="hardware-copy"></p></article>
+              <article class="feature-line"><span class="feature-label" data-copy="use.software">配套小程序 / 网页</span><p class="software-copy"></p></article>
+            </div>
+            <p class="mode-note"><i></i><span></span></p>
+          </div>
+          <figure class="reveal" id="platform"><figcaption><strong></strong><span class="demo-label" data-copy="use.demo">界面示意</span></figcaption>
+            <div class="legend"></div><div class="graph"></div><div class="ticks"></div><p class="insight"></p>
+          </figure>
+        </div>
+        <div class="system-flow reveal"><span class="flow-label" data-copy="use.flow">从身体变化，到一眼看懂</span><div class="flow-steps"><span data-copy="use.flowOne">三点传感</span><i></i><span data-copy="use.flowTwo">主控处理</span><i></i><span data-copy="use.flowThree">同步到小程序</span><i></i><span data-copy="use.flowFour">趋势与报告</span></div></div>
+      </div>
+    </section>
+    <section class="chapter" id="team"><div class="wrap">
+      <p class="chapter-label"><span>02</span> <span data-copy="team.label">团队故事</span></p>
+      <div class="story reveal"><h2 data-copy="team.title">写着写着，<br>怎么又趴下了？</h2><div>
+        <p data-copy="team.storyOne">我们是北京一零一中学的三名学生。在康莱德选修课上，我们聊起一个共同的习惯：写作业时，常常要等到别人提醒，才发现自己已经趴在桌上。可我们是从什么时候开始往前倾的？谁也说不准。</p>
+        <p data-copy="team.storyTwo">一位队友有过脊柱侧弯的经历。初中时，腰背疼痛常常打断他的学习。这让我们又想到一个问题：在家做康复练习的同学，怎么知道今天保持目标姿态的时间和上次有什么不同？</p>
+        <p data-copy="team.storyThree">这两个问题让我们决定，把上背、中背和腰部的变化画在同一条时间轴上。我们希望同学们自己就能读懂这些变化，也希望家长看完记录后，能把一句“坐直点”换成“今天感觉怎么样？”</p>
+      </div></div>
+      <div class="people reveal">
+        <article><small data-copy="team.roleOne">队长 · 商业</small><h3>苏悦晨</h3><p data-copy="team.personOne">统筹团队进度，负责市场调研、财务测算和商业规划，研究怎样让更多家庭负担得起这件马甲。</p></article>
+        <article><small data-copy="team.roleTwo">产品 · 技术</small><h3>钱昱杭</h3><p data-copy="team.personTwo">从同学们的日常困扰中提出产品构想，负责传感器布局、硬件设计、姿态算法和网页开发。</p></article>
+        <article><small data-copy="team.roleThree">视觉 · 影像</small><h3>濮阳锦鸿</h3><p data-copy="team.personThree">参与穿戴方案设计，负责产品可视化和宣传片制作，用画面讲清楚三枚传感器如何协同工作。</p></article>
+      </div>
+      <section id="identity" class="team-brand reveal" aria-label="Posturevo team identity" data-copy-aria="team.brandSectionAria">
+        <div class="team-brand-intro">
+          <div class="team-brand-lockup"><img class="mark" src="/src/posturevo-mark.svg?inline" alt=""><span>Posturevo</span></div>
+        </div>
+        <div class="team-brand-details">
+          <p class="team-brand-kicker" data-copy="team.brandLabel">OUR IDENTITY</p>
+          <h3 data-copy="team.brandMarkTitle">One E, three sensors.</h3>
+          <p class="team-brand-note" data-copy="team.brandMarkBody">The E in Posturevo traces the line of a spine. Its three blue dots mark the sensors on our SpineTwin vest: upper back, mid-back and waist.</p>
+          <article class="team-brand-item">
+            <h3 data-copy="team.brandNameTitle">The name</h3>
+            <p data-copy="team.brandNameBody">Posture and evolution share an E in Posturevo.</p>
+          </article>
+          <article class="team-brand-item">
+            <h3 data-copy="team.brandColorTitle">The palette</h3>
+            <p data-copy="team.brandColorBody">Black, charcoal and soft white set off the three blue dots.</p>
+            <div class="brand-swatches" role="img" aria-label="Black, charcoal, soft white and blue" data-copy-aria="team.brandColorsAria"><i></i><i></i><i></i><i></i></div>
+          </article>
+        </div>
+      </section>
+    </div></section>
+    <section class="chapter" id="brand"><div class="wrap">
+      <p class="chapter-label"><span>03</span> <span data-copy="brand.label">品牌理念</span></p>
+      <div class="signature reveal"><img class="mark" src="/src/posturevo-mark.svg?inline" alt=""><h2>Bring care within reach.</h2><p data-copy="brand.tagline">让关心触手可及。</p></div>
+      <div class="beliefs reveal">
+        <div><h3 data-copy="brand.valueOneTitle">少一点奔波</h3><p data-copy="brand.valueOne">去一趟医院，孩子要请假，家长也要腾出时间。两次复查之间，日常姿态在家就能记录。我们希望为一家人省下额外往返的时间和路费。</p></div>
+        <div><h3 data-copy="brand.valueTwoTitle">把提醒缝进衣服里</h3><p data-copy="brand.valueTwo">写作业时，马甲轻轻一振，代替身后那句“坐直点”。翻开当天的记录，孩子自己就能看见，什么时候开始前倾，过了多久又坐了回来。</p></div>
+        <div><h3 data-copy="brand.valueThreeTitle">同一页，三双眼睛</h3><p data-copy="brand.valueThree">学生看见自己的变化，家长读懂孩子的日常。复查时，一家人可以把选好的记录带给医生。再聊起“最近怎么样”，就能从某一天、某一次练习说起。</p></div>
+      </div>
+    </div></section>
+  </main>
+  <footer><div class="wrap"><span data-copy="footer">Posturevo &nbsp; · &nbsp; 北京一零一中学</span><a href="#top"><span data-copy="backTop">回到顶部</span><i data-lucide="arrow-up"></i></a></div></footer>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
