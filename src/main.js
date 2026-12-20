@@ -16,6 +16,7 @@ let language = 'en';
 let phase = 'before';
 let capability = 'rehab';
 let chartMode = 'pre';
+let demoState = 'neutral';
 
 function menu(open) {
   nav.classList.toggle('open', open);
@@ -62,12 +63,40 @@ function renderLanguage(next) {
     if (value !== undefined) element.alt = value;
   });
   languageButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.language === language)));
+  renderDemo(demoState);
   renderPhase(phase, capability, false);
   drawChart(chartMode, false);
   $('.toggle span').textContent = text(current === 2 ? 'product.collapse' : 'product.explode');
 }
 
 languageButtons.forEach(button => button.addEventListener('click', () => renderLanguage(button.dataset.language)));
+
+const demoReadings = {
+  neutral: { values: [2, 2, 1], widths: [12, 12, 7], status: 'demo.statusReady', detail: 'demo.statusReadyDetail', chip: 'demo.quiet', className: '' },
+  forward: { values: [13, 10, 7], widths: [78, 61, 42], status: 'demo.statusCue', detail: 'demo.statusCueDetail', chip: 'demo.vibrate', className: 'is-alert' },
+  side: { values: [8, 11, 9], widths: [48, 66, 54], status: 'demo.statusSide', detail: 'demo.statusSideDetail', chip: 'demo.quiet', className: 'is-side' }
+};
+
+function renderDemo(nextState) {
+  demoState = nextState;
+  const reading = demoReadings[demoState];
+  all('[data-demo]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.demo === demoState)));
+  all('.reading-row').forEach((row, index) => {
+    row.querySelector('strong').textContent = `${reading.values[index]}°`;
+    row.querySelector('.reading-track i').style.setProperty('--reading-width', `${reading.widths[index]}%`);
+  });
+  const panel = $('.demo-readout');
+  const feedback = $('.feedback-state');
+  panel.dataset.state = demoState;
+  feedback.classList.toggle('is-alert', reading.className === 'is-alert');
+  feedback.classList.toggle('is-side', reading.className === 'is-side');
+  $('.feedback-state strong').textContent = text(reading.status);
+  $('.feedback-state small').textContent = text(reading.detail);
+  $('.feedback-chip').textContent = text(reading.chip);
+}
+
+all('[data-demo]').forEach(button => button.addEventListener('click', () => renderDemo(button.dataset.demo)));
+renderDemo('neutral');
 
 function animatePanel(element) {
   if (!element || reducedMotion) return;
@@ -99,12 +128,12 @@ function renderPhase(nextPhase, nextCapability = capability, animate = true) {
   if (!isBefore) panel.setAttribute('aria-labelledby', `capability-${capability}-tab`);
   $('.phase-kicker span').textContent = text(`use.${prefix === 'before' ? 'beforeKicker' : 'afterKicker'}`);
   $('.phase-title').textContent = text(prefix === 'before' ? 'use.beforeTitle' : prefix === 'rehab' ? 'use.rehabTitle' : 'use.trendTitle');
-  $('.phase-summary').textContent = text(prefix === 'before' ? 'use.beforeSummary' : prefix === 'rehab' ? 'use.rehabSummary' : 'use.trendSummary');
+  $('.phase-summary').textContent = text(prefix === 'before' ? 'use.beforeCoreSummary' : prefix === 'rehab' ? 'use.rehabSummary' : 'use.trendSummary');
   $('.hardware-copy').textContent = text(prefix === 'before' ? 'use.beforeHardware' : prefix === 'rehab' ? 'use.rehabHardware' : 'use.trendHardware');
-  $('.software-copy').textContent = text(prefix === 'before' ? 'use.beforeSoftware' : prefix === 'rehab' ? 'use.rehabSoftware' : 'use.trendSoftware');
-  $('.mode-note span').textContent = text(prefix === 'before' ? 'use.beforeNote' : prefix === 'rehab' ? 'use.rehabNote' : 'use.trendNote');
+  $('.software-copy').textContent = text(prefix === 'before' ? 'use.beforeAppCore' : prefix === 'rehab' ? 'use.rehabSoftware' : 'use.trendSoftware');
+  $('.mode-note span').textContent = text(prefix === 'before' ? 'use.beforeNote' : prefix === 'rehab' ? 'use.rehabModeNote' : 'use.trendModeNote');
   all('[data-capability]').forEach((button, index) => {
-    button.textContent = text(index === 0 ? 'use.rehabTab' : 'use.trendTab');
+    button.textContent = text(index === 0 ? 'use.rehabCoreTab' : 'use.trendCoreTab');
   });
   chartMode = prefix === 'before' ? 'pre' : prefix === 'rehab' ? 'rehab' : 'trend';
   drawChart(chartMode, animate);
