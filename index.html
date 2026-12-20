@@ -19,6 +19,17 @@
     </div>
     <button class="burger circle" aria-expanded="false" aria-controls="nav" aria-label="菜单" data-copy-aria="nav.menu"><i data-lucide="menu"></i></button>
   </div></header>
+  <nav class="chapter-nav" aria-label="页面章节" data-copy-aria="chapterNav.aria">
+    <div class="wrap chapter-nav-track">
+      <a href="#problem" data-chapter-link="problem"><span>01</span><b data-copy="chapter.problem">问题</b></a>
+      <a href="#device" data-chapter-link="device"><span>02</span><b data-copy="chapter.device">产品</b></a>
+      <a href="#engineering" data-chapter-link="engineering"><span>03</span><b data-copy="chapter.engineering">技术</b></a>
+      <a href="#experience" data-chapter-link="experience"><span>04</span><b data-copy="chapter.experience">功能</b></a>
+      <a href="#team" data-chapter-link="team"><span>05</span><b data-copy="chapter.team">团队</b></a>
+      <a href="#brand" data-chapter-link="brand"><span>06</span><b data-copy="chapter.brand">理念</b></a>
+      <a href="#contact" data-chapter-link="contact"><span>07</span><b data-copy="chapter.contact">联系</b></a>
+    </div>
+  </nav>
   <main id="top">
     <section class="hero" aria-label="Posturevo 智能穿戴概念设计" data-copy-aria="hero.aria">
       <canvas id="field" aria-hidden="true"></canvas>
@@ -36,7 +47,7 @@
         <div class="footnote"><a href="#problem"><i data-lucide="arrow-down"></i><span data-copy="hero.scroll">向下探索</span></a><span>SPINETWIN &nbsp; / &nbsp; CONCEPT 01</span></div>
       </div>
     </section>
-    <section id="problem" class="chapter problem-section">
+    <section id="problem" class="chapter problem-section" data-chapter-section>
       <div class="wrap">
         <div class="problem-heading reveal">
           <p class="chapter-label"><span>01</span> <span data-copy="problem.label">我们想解决的问题</span></p>
@@ -73,7 +84,7 @@
         <p class="demo-disclaimer" data-copy="demo.disclaimer">演示数据为示意值。角度表示相对于个人参考姿态的躯干方向变化，不表示脊柱侧弯角度或诊断结果。</p>
       </div>
     </section>
-    <section id="device" class="chapter">
+    <section id="device" class="chapter" data-chapter-section>
       <div class="sticky"><div class="wrap studio">
         <div class="detail">
           <p class="chapter-label"><span>02</span> <span data-copy="product.label">产品与创新</span></p>
@@ -87,26 +98,49 @@
         <div class="view disassembly"><div class="mount"></div><div class="tools"><button class="circle reset" title="重置视角" aria-label="重置拆解视角" data-copy-aria="model.reset"><i data-lucide="rotate-ccw"></i></button><button class="toggle"><i data-lucide="layers"></i><span data-copy="product.explode">展开结构</span></button></div></div>
       </div></div>
     </section>
-    <section class="engineering-section" aria-labelledby="engineering-title">
+    <section class="engineering-section" id="engineering" aria-labelledby="engineering-title" data-chapter-section>
       <div class="wrap engineering-wrap">
         <div class="engineering-copy">
           <p class="chapter-label"><span>03</span> <span data-copy="engineering.label">硬件如何协同</span></p>
-          <h2 id="engineering-title" data-copy="engineering.title">三处感知，<br>一次处理，两种反馈。</h2>
-          <p data-copy="engineering.body">上、中、下三枚 MPU6500 通过 I²C 接入 ESP32-S3 主控。主控融合姿态数据：日常模式可按设定条件驱动振动马达；网页端展示实时姿态、历史趋势与训练记录。</p>
+          <h2 id="engineering-title" data-copy="engineering.title">三处感知，<br>三种使用方式。</h2>
+          <p data-copy="engineering.body">上背、中背和腰部的三枚 MPU6500 将姿态变化交给 ESP32-S3 主控整理，再由小程序与网页按使用阶段呈现。发病前是即时反馈与振动提醒；发病后分为康复动作检查、长期姿态趋势记录，两项都不触发实时提醒。</p>
         </div>
-        <details class="engineering-details">
-          <summary><span data-copy="engineering.open">展开硬件框图与接线资料</span><i data-lucide="plus"></i></summary>
-          <div class="engineering-assets">
-            <figure><img src="/src/hardware-block-diagram.jpg" alt="SpineTwin V3.1 硬件系统框图，展示三枚 MPU6500 传感器、ESP32-S3 主控、网页端和振动模块之间的连接"><figcaption data-copy="engineering.blockCaption">系统框图：穿戴传感、主控采集与网页、振动反馈之间的数据路径。</figcaption></figure>
-            <figure><img src="/src/wiring-diagram.jpg" alt="ESP32-S3 与三枚 MPU6500 和振动驱动模块的电路连接示意"><figcaption data-copy="engineering.wiringCaption">接线图：三枚传感器与振动模块连接到 ESP32-S3 的结构示意。</figcaption></figure>
+        <div class="engineering-modes reveal" aria-label="三种核心使用方式" data-copy-aria="engineering.modesAria">
+          <article><span class="engineering-mode-number">01</span><div><strong data-copy="engineering.modeBeforeTitle">发病前 · 日常姿态管理</strong><p data-copy="engineering.modeBefore">APP 显示三处实时姿态；持续偏离个人设定范围后，马甲振动提醒。</p></div><span class="engineering-mode-state is-cue" data-copy="engineering.modeCue">即时反馈</span></article>
+          <article><span class="engineering-mode-number">02</span><div><strong data-copy="engineering.modeRehabTitle">发病后 · 康复动作检查</strong><p data-copy="engineering.modeRehab">记录训练中的躯干姿态、目标保持时间和动作过程，供训练后回看。</p></div><span class="engineering-mode-state" data-copy="engineering.modeRehabRecord">训练记录</span></article>
+          <article><span class="engineering-mode-number">03</span><div><strong data-copy="engineering.modeTrendTitle">发病后 · 长期姿态趋势</strong><p data-copy="engineering.modeTrend">按日期整理日常姿态记录，帮助本人和家长回顾两次复查之间的变化。</p></div><span class="engineering-mode-state" data-copy="engineering.modeTrendRecord">趋势记录</span></article>
+        </div>
+        <div class="engineering-diagrams">
+          <p class="engineering-diagrams-label" data-copy="engineering.diagramsLabel">一眼看懂系统如何协同</p>
+          <div class="diagram-grid">
+            <details class="diagram-card">
+              <summary>
+                <img class="diagram-thumb" src="/src/architecture-flow.svg?inline" alt="" aria-hidden="true">
+                <span class="diagram-card-meta"><small data-copy="engineering.diagramOneIndex">01 / 系统关系</small><strong data-copy="engineering.diagramOneTitle">从三处感知到日常反馈</strong><em data-copy="engineering.expand">展开示意</em></span>
+              </summary>
+              <figure class="diagram-expanded"><img src="/src/architecture-flow.svg?inline" alt="三处躯干传感器将姿态数据交给 ESP32-S3；配套端显示记录，日常模式可触发马甲振动提醒。" data-copy-alt="engineering.diagramOneAlt"><figcaption data-copy="engineering.diagramOneCaption">三处躯干传感器连接主控与配套端；日常姿态模式下，持续偏离可触发振动提示。</figcaption><button class="diagram-zoom" type="button" data-diagram-open="architecture" data-copy="engineering.zoom">放大查看</button></figure>
+            </details>
+            <details class="diagram-card">
+              <summary>
+                <img class="diagram-thumb" src="/src/wearable-layout.svg?inline" alt="" aria-hidden="true">
+                <span class="diagram-card-meta"><small data-copy="engineering.diagramTwoIndex">02 / 穿戴布局</small><strong data-copy="engineering.diagramTwoTitle">三个测点沿躯干分布</strong><em data-copy="engineering.expand">展开示意</em></span>
+              </summary>
+              <figure class="diagram-expanded"><img src="/src/wearable-layout.svg?inline" alt="背心背面示意图，沿背部由上至下标出三个传感器位置，并标示侧腰主控位置。" data-copy-alt="engineering.diagramTwoAlt"><figcaption data-copy="engineering.diagramTwoCaption">这是传感器位置与主控布局示意，不代表精确电路引脚或最终外壳尺寸。</figcaption><button class="diagram-zoom" type="button" data-diagram-open="layout" data-copy="engineering.zoom">放大查看</button></figure>
+            </details>
           </div>
-        </details>
+          <p class="diagram-note" data-copy="engineering.diagramNote">示意图用于说明产品结构关系；未展示未核实的引脚、地址或采样参数。</p>
+        </div>
       </div>
     </section>
-    <section id="experience">
+    <dialog class="diagram-dialog" aria-label="工程示意图" aria-describedby="diagram-dialog-caption" data-copy-aria="engineering.dialogAria">
+      <div class="diagram-dialog-bar"><span data-copy="engineering.dialogLabel">工程示意</span><button type="button" class="diagram-close" aria-label="关闭图片" data-copy-aria="engineering.close"><i data-lucide="x"></i></button></div>
+      <img src="/src/architecture-flow.svg?inline" alt="" class="diagram-dialog-image">
+      <p class="diagram-dialog-caption" id="diagram-dialog-caption"></p>
+    </dialog>
+    <section id="experience" class="chapter">
       <div class="wrap product-tour">
-        <div class="product-heading reveal">
-          <p class="kicker"><i></i><span data-copy="use.kicker">产品如何融入日常</span></p>
+      <div class="product-heading reveal">
+        <p class="kicker"><span class="chapter-index">04</span><i></i><span data-copy="use.kicker">产品如何融入日常</span></p>
           <div><h2 data-copy="use.title">一件马甲，<br>服务两个阶段。</h2><p data-copy="use.intro">三点穿戴硬件感知躯干变化，配套小程序与网页负责连接、记录和可视化。根据使用阶段，切换提醒模式或静默记录模式。</p></div>
         </div>
         <div class="phase-switch" role="tablist" aria-label="产品使用阶段" data-copy-aria="use.aria">
@@ -135,8 +169,8 @@
         <div class="system-flow reveal"><span class="flow-label" data-copy="use.flow">从身体变化，到一眼看懂</span><div class="flow-steps"><span data-copy="use.flowOne">三点传感</span><i></i><span data-copy="use.flowTwo">主控处理</span><i></i><span data-copy="use.flowThree">同步到小程序</span><i></i><span data-copy="use.flowFour">趋势与报告</span></div></div>
       </div>
     </section>
-    <section class="chapter" id="team"><div class="wrap">
-          <p class="chapter-label"><span>04</span> <span data-copy="team.label">团队故事</span></p>
+    <section class="chapter" id="team" data-chapter-section><div class="wrap">
+          <p class="chapter-label"><span>05</span> <span data-copy="team.label">团队故事</span></p>
       <div class="story reveal"><h2 data-copy="team.title">写着写着，<br>怎么又趴下了？</h2><div>
         <p data-copy="team.storyOne">我们是北京一零一中学的三名学生。在康莱德选修课上，我们聊起一个共同的习惯：写作业时，常常要等到别人提醒，才发现自己已经趴在桌上。可我们是从什么时候开始往前倾的？谁也说不准。</p>
         <p data-copy="team.storyTwo">一位队友有过脊柱侧弯的经历。初中时，腰背疼痛常常打断他的学习。这让我们又想到一个问题：在家做康复练习的同学，怎么知道今天保持目标姿态的时间和上次有什么不同？</p>
@@ -167,8 +201,8 @@
         </div>
       </section>
     </div></section>
-    <section class="chapter" id="brand"><div class="wrap">
-      <p class="chapter-label"><span>05</span> <span data-copy="brand.label">品牌理念</span></p>
+    <section class="chapter" id="brand" data-chapter-section><div class="wrap">
+      <p class="chapter-label"><span>06</span> <span data-copy="brand.label">品牌理念</span></p>
       <div class="signature reveal"><img class="mark" src="/src/posturevo-mark.svg?inline" alt=""><h2>Bring care within reach.</h2><p data-copy="brand.tagline">让关心触手可及。</p></div>
       <div class="beliefs reveal">
         <div><h3 data-copy="brand.valueOneTitle">少一点奔波</h3><p data-copy="brand.valueOne">去一趟医院，孩子要请假，家长也要腾出时间。两次复查之间，日常姿态在家就能记录。我们希望为一家人省下额外往返的时间和路费。</p></div>
@@ -176,9 +210,10 @@
         <div><h3 data-copy="brand.valueThreeTitle">同一页，三双眼睛</h3><p data-copy="brand.valueThree">学生看见自己的变化，家长读懂孩子的日常。复查时，一家人可以把选好的记录带给医生。再聊起“最近怎么样”，就能从某一天、某一次练习说起。</p></div>
       </div>
     </div></section>
-    <section id="contact" class="contact-section"><div class="wrap contact-wrap">
-      <div><p class="chapter-label"><span>06</span> <span data-copy="contact.label">保持联系</span></p><h2 data-copy="contact.title">让下一次对话，<br>从这里开始。</h2><p data-copy="contact.body">想了解项目、讨论试用或交流合作，欢迎给团队写信。</p></div>
-      <a class="contact-link" href="mailto:everett1226@hotmail.com"><span>everett1226@hotmail.com</span><i data-lucide="arrow-up-right"></i></a>
+    <section id="contact" class="contact-section" data-chapter-section><div class="wrap contact-wrap">
+      <div><p class="chapter-label"><span>07</span> <span data-copy="contact.label">保持联系</span></p><h2 data-copy="contact.title">把下一步，<br>从一次交流开始。</h2><p data-copy="contact.body">想了解 Posturevo、讨论校园试用或探索合作方式，欢迎联系我们。</p></div>
+      <a class="contact-link" href="mailto:everett1226@hotmail.com"><span data-copy="contact.cta">联系 Posturevo 团队</span><i data-lucide="arrow-up-right"></i></a>
+      <a class="contact-email" href="mailto:everett1226@hotmail.com">everett1226@hotmail.com</a>
     </div></section>
   </main>
   <footer><div class="wrap"><span data-copy="footer">Posturevo &nbsp; · &nbsp; 北京一零一中学</span><a href="#top"><span data-copy="backTop">回到顶部</span><i data-lucide="arrow-up"></i></a></div></footer>

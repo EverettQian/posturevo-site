@@ -74,7 +74,7 @@ languageButtons.forEach(button => button.addEventListener('click', () => renderL
 const demoReadings = {
   neutral: { values: [2, 2, 1], widths: [12, 12, 7], status: 'demo.statusReady', detail: 'demo.statusReadyDetail', chip: 'demo.quiet', className: '' },
   forward: { values: [13, 10, 7], widths: [78, 61, 42], status: 'demo.statusCue', detail: 'demo.statusCueDetail', chip: 'demo.vibrate', className: 'is-alert' },
-  side: { values: [8, 11, 9], widths: [48, 66, 54], status: 'demo.statusSide', detail: 'demo.statusSideDetail', chip: 'demo.quiet', className: 'is-side' }
+  side: { values: [8, 11, 9], widths: [48, 66, 54], status: 'demo.statusSide', detail: 'demo.statusSideDetail', chip: 'demo.vibrate', className: 'is-alert' }
 };
 
 function renderDemo(nextState) {
@@ -164,6 +164,21 @@ wireTabKeys('.phase-tab');
 wireTabKeys('[data-capability]');
 renderPhase('before', 'rehab', false);
 
+const chapterSections = all('[data-chapter-section]');
+const chapterLinks = all('[data-chapter-link]');
+if ('IntersectionObserver' in window) {
+  const chapterObserver = new IntersectionObserver(entries => {
+    const visible = entries.filter(entry => entry.isIntersecting)
+      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    if (!visible) return;
+    chapterLinks.forEach(link => {
+      if (link.dataset.chapterLink === visible.target.id) link.setAttribute('aria-current', 'step');
+      else link.removeAttribute('aria-current');
+    });
+  }, { rootMargin: '-24% 0px -58% 0px', threshold: [0, .1, .25, .5, .75, 1] });
+  chapterSections.forEach(section => chapterObserver.observe(section));
+}
+
 function drawChart(mode, animate = true) {
   const labels = text(`chart.${mode}Labels`);
   const ticks = text(`chart.${mode}Ticks`);
@@ -212,7 +227,7 @@ const modelView = viewer('.disassembly', 'detail', () => jump((current + 1) % 3)
 const device = $('#device');
 const sticky = $('.sticky');
 const deviceSteps = all('.steps button');
-const navLinks = all('nav a');
+const navLinks = all('[data-chapter-link]');
 const motion = { progress: 0 };
 let current = -1;
 let travel = 0;
@@ -257,8 +272,11 @@ function updateScroll() {
   progress(value);
   const total = document.documentElement.scrollHeight - innerHeight;
   $('.reading-progress i').style.transform = `scaleX(${total > 0 ? scrollY / total : 0})`;
-  const active = $('#brand').getBoundingClientRect().top < innerHeight * .45 ? 2 :
-    $('#team').getBoundingClientRect().top < innerHeight * .45 ? 1 : 0;
+  let active = 0;
+  navLinks.forEach((link, index) => {
+    const section = $(link.getAttribute('href'));
+    if (section && section.getBoundingClientRect().top < innerHeight * .45) active = index;
+  });
   navLinks.forEach((link, index) => index === active ? link.setAttribute('aria-current', 'location') : link.removeAttribute('aria-current'));
 }
 
@@ -286,6 +304,21 @@ deviceSteps.forEach((button, index) => button.addEventListener('click', () => {
 $('.toggle').addEventListener('click', () => jump(current === 2 ? 0 : 2));
 $('.toggle').addEventListener('keydown', event => {
   if (event.key === ' ') event.preventDefault();
+});
+
+const diagramDialog = $('.diagram-dialog');
+all('[data-diagram-open]').forEach(button => button.addEventListener('click', () => {
+  const figure = button.closest('figure');
+  const image = figure.querySelector('img');
+  const dialogImage = $('.diagram-dialog-image');
+  dialogImage.src = image.src;
+  dialogImage.alt = image.alt;
+  $('.diagram-dialog-caption').textContent = figure.querySelector('figcaption').textContent;
+  diagramDialog.showModal();
+}));
+$('.diagram-close').addEventListener('click', () => diagramDialog.close());
+diagramDialog.addEventListener('click', event => {
+  if (event.target === diagramDialog) diagramDialog.close();
 });
 
 if (!reducedMotion) {
