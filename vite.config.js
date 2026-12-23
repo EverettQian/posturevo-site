@@ -25,8 +25,8 @@ export default defineConfig({
         for (const name of ['vest','sensor','open']) {
           const path = `./${name}.webp`;
           if (!code.includes(path)) this.error(`Missing poster: ${path}`);
-          const poster = readFileSync(`public/${name}.webp`).toString('base64');
-          code = code.replaceAll(path, `data:image/webp;base64,${poster}`);
+          const poster = readFileSync(`public/${name}.jpg`).toString('base64');
+          code = code.replaceAll(path, `data:image/jpeg;base64,${poster}`);
         }
         let html = page.source
           .replace(/<link [^>]*href="[^"]+\.css"[^>]*>/, () => `<style>${style[0].source}</style>`)
@@ -34,8 +34,8 @@ export default defineConfig({
         for (const name of ['team-yuhang', 'team-jinhong', 'team-yuechen']) {
           const path = `${name}.webp`;
           if (!html.includes(path)) this.error(`Missing team portrait: ${path}`);
-          const portrait = readFileSync(`public/${name}.webp`).toString('base64');
-          html = html.replaceAll(path, `data:image/webp;base64,${portrait}`);
+          const portrait = readFileSync(`public/${name}.jpg`).toString('base64');
+          html = html.replaceAll(path, `data:image/jpeg;base64,${portrait}`);
         }
         if (html.includes(js[0].fileName) || html.includes(style[0].fileName)) this.error('Unbundled assets in portable page.');
         page.source = html;
@@ -44,3 +44,4 @@ export default defineConfig({
     }
   }]
 });
+
