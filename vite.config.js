@@ -32,7 +32,7 @@ export default defineConfig({
           .replace(/<link [^>]*href="[^"]+\.css"[^>]*>/, () => `<style>${style[0].source}</style>`)
           .replace(/<script [^>]*src="[^"]+\.js"[^>]*><\/script>/, () => `<script type="module">${code.replace(/<\/script/gi, '<\\/script')}</script>`);
         for (const name of ['team-yuhang', 'team-jinhong', 'team-yuechen']) {
-          const path = `/${name}.webp`;
+          const path = `${name}.webp`;
           if (!html.includes(path)) this.error(`Missing team portrait: ${path}`);
           const portrait = readFileSync(`public/${name}.webp`).toString('base64');
           html = html.replaceAll(path, `data:image/webp;base64,${portrait}`);
