@@ -25,14 +25,14 @@ export default defineConfig({
         for (const name of ['vest','sensor','open']) {
           const path = `./${name}.webp`;
           if (!code.includes(path)) this.error(`Missing poster: ${path}`);
-          const poster = readFileSync(`public/${name}.jpg`).toString('base64');
-          code = code.replaceAll(path, `data:image/jpeg;base64,${poster}`);
+          const poster = readFileSync(`public/${name}.webp`).toString('base64');
+          code = code.replaceAll(path, `data:image/webp;base64,${poster}`);
         }
         let html = page.source
           .replace(/<link [^>]*href="[^"]+\.css"[^>]*>/, () => `<style>${style[0].source}</style>`)
           .replace(/<script [^>]*src="[^"]+\.js"[^>]*><\/script>/, () => `<script type="module">${code.replace(/<\/script/gi, '<\\/script')}</script>`);
         for (const name of ['team-yuhang', 'team-jinhong', 'team-yuechen']) {
-          const path = `${name}.webp`;
+          const path = `${name}.jpg`;
           if (!html.includes(path)) this.error(`Missing team portrait: ${path}`);
           const portrait = readFileSync(`public/${name}.jpg`).toString('base64');
           html = html.replaceAll(path, `data:image/jpeg;base64,${portrait}`);
