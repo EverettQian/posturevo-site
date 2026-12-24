@@ -1,7 +1,7 @@
 import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import logo from './posturevo-mark.svg?raw';
+import logo from './posturevo-logo.png?url';
 
 const {sin, cos, exp, PI} = Math;
 const mix = T.MathUtils.lerp;
@@ -79,19 +79,14 @@ function batch(parent) {
   for(const [mat,parts] of bins)mesh(parent,mergeGeometries(parts),mat);
 }
 
-// Print the same vector artwork on the three covers, independent of image loading.
+// Print the supplied brand mark on the three sensor covers.
 function coverPrint() {
-  const svg=new DOMParser().parseFromString(logo,'image/svg+xml');
   const canvas=document.createElement('canvas');canvas.width=canvas.height=144;
   const ctx=canvas.getContext('2d');
-  ctx.lineWidth=Number(svg.querySelector('[stroke-width]').getAttribute('stroke-width'));
-  ctx.lineCap=ctx.lineJoin='round';ctx.strokeStyle='#edf1f5';
-  for(const path of svg.querySelectorAll('path'))ctx.stroke(new Path2D(path.getAttribute('d')));
-  for(const dot of svg.querySelectorAll('circle')){
-    ctx.fillStyle=dot.parentElement.getAttribute('fill');
-    ctx.beginPath();ctx.arc(+dot.getAttribute('cx'),+dot.getAttribute('cy'),+dot.getAttribute('r'),0,2*PI);ctx.fill();
-  }
   const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;
+  const image=new Image();
+  image.onload=()=>{ctx.clearRect(0,0,144,144);ctx.drawImage(image,0,0,144,144);map.needsUpdate=true;};
+  image.src=logo;
   return new T.MeshStandardMaterial({map,transparent:true,depthWrite:false,roughness:.65});
 }
 
